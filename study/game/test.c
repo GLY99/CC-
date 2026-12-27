@@ -20,7 +20,12 @@ difficulty chooseDifficulty()
     printf("--- 2.Medium 16x16 40 mines ---\n");
     printf("--- 3.Hard   16x30 99 mines ---\n");
     printf("-------------------------------\n");
-    scanf("%d", &input);
+    if (scanf("%d", &input) != 1)
+    {
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF) { }
+        input = 0;  // 让下面的 switch 走 default
+    }
     switch (input)
     {
     case 1:
@@ -77,7 +82,18 @@ int main()
     do
     {
         menu();
-        scanf("%d", &input);
+        int r = scanf("%d", &input);
+        if (r == EOF)
+        {
+            break;
+        }
+        if (r != 1)
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) { }
+            printf("Invalid input, please enter a number!\n");
+            continue;
+        }
         switch (input)
         {
         case 1:

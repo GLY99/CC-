@@ -63,10 +63,41 @@ static int getMineCount(char arr[ROWS][COLS], int x, int y)
     {
         for (int j = y - 1; j <= y+ 1; j++)
         {
+            if (i == x && j == y)
+            {
+                continue;
+            }
             count += arr[i][j] - '0';
         }
     }
     return count;
+}
+
+// 当周围8格都不是雷继续向外扩展
+static void expandBoard(char arr1[ROWS][COLS], char arr2[ROWS][COLS], int row, int col, int x, int y, int *find)
+{
+    if (x < 1 || x > row || y < 1 || y > col)
+    {
+        return;
+    }
+    if (arr2[x][y] != '*')
+    {
+        return;
+    }
+    int count = getMineCount(arr1, x, y);
+    arr2[x][y] = count + '0';
+    (*find)++;
+    if (count > 0)
+    {
+        return;
+    }
+    for (int i = x - 1; i <= x + 1; i++)
+    {
+        for (int j = y - 1; j <= y + 1; j++)
+        {
+            expandBoard(arr1, arr2, row, col, i, j, find);
+        }
+    }
 }
 
 // arr1 is the mine array, arr2 is the show array
@@ -78,7 +109,18 @@ void findMine(char arr1[ROWS][COLS], char arr2[ROWS][COLS], int row, int col, in
     while (row * col - find != mine)
     {
         printf("Please enter the coordinates of the mine you want to find (row col): ");
-        scanf("%d %d", &x, &y);
+        int r = scanf("%d %d", &x, &y);
+        if (r == EOF)
+        {
+            break;
+        }
+        if (r != 2)
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) { }
+            printf("Invalid input, please enter two numbers!\n");
+            continue;
+        }
         if (x < 1 || x > row || y < 1 || y > col)
         {
             printf("Invalid coordinates!\n");
@@ -96,9 +138,8 @@ void findMine(char arr1[ROWS][COLS], char arr2[ROWS][COLS], int row, int col, in
             break;
         } else
         {
-            arr2[x][y] = getMineCount(arr1, x, y) + '0';
+            expandBoard(arr1, arr2, row, col, x, y, &find);
             displayBoard(arr2, row, col);
-            find++;
         }
     }
     if (row * col - find == mine)
