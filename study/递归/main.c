@@ -87,6 +87,7 @@ int main()
     fib_result = Fib2(10);
     printf("Fibonacci of 10 (iterative) is: %d\n", fib_result);
     printf("Number of ways to jump 5 steps is: %d\n", WaysToJump(5));
+    
     printf("Hanoi moves for 3 disks:\n");
     int hanoi_moves = Hanoi(3, 'A', 'B', 'C');
     printf("Total Hanoi moves: %d\n", hanoi_moves);
